@@ -1603,7 +1603,7 @@ pub const CAPI = struct {
         return surface.core_surface.hasSelection();
     }
 
-    /// Select the cell under the cursor (cmux-specific).
+    /// Select the cell under the cursor.
     export fn ghostty_surface_select_cursor_cell(surface: *Surface) bool {
         return surface.core_surface.selectCursorCell() catch |err| {
             log.warn("error selecting cursor cell err={}", .{err});
@@ -1622,14 +1622,13 @@ pub const CAPI = struct {
     /// Start a full-line selection spanning the given viewport rows.
     export fn ghostty_surface_select_viewport_line_range(
         surface: *Surface,
-        x: u16,
         start_y: u16,
         end_y: u16,
     ) bool {
-        return surface.core_surface.selectViewportLineRange(x, start_y, end_y) catch |err| {
+        return surface.core_surface.selectViewportLineRange(start_y, end_y) catch |err| {
             log.warn(
-                "error selecting viewport line range err={} x={} start_y={} end_y={}",
-                .{ err, x, start_y, end_y },
+                "error selecting viewport line range err={} start_y={} end_y={}",
+                .{ err, start_y, end_y },
             );
             return false;
         };
@@ -1678,12 +1677,14 @@ pub const CAPI = struct {
     /// Return the active selection endpoint if it is visible in the viewport.
     export fn ghostty_surface_selection_endpoint_cell(
         surface: *Surface,
-        x: *u16,
-        y: *u16,
+        x: ?*u16,
+        y: ?*u16,
     ) bool {
+        const out_x = x orelse return false;
+        const out_y = y orelse return false;
         const cell = surface.core_surface.selectionEndpointViewportCell() orelse return false;
-        x.* = cell.x;
-        y.* = cell.y;
+        out_x.* = cell.x;
+        out_y.* = cell.y;
         return true;
     }
 
@@ -1701,19 +1702,21 @@ pub const CAPI = struct {
     export fn ghostty_surface_jump_to_prompt_cell(
         surface: *Surface,
         delta: i16,
-        x: *u16,
-        y: *u16,
+        x: ?*u16,
+        y: ?*u16,
     ) bool {
+        const out_x = x orelse return false;
+        const out_y = y orelse return false;
         const cell = surface.core_surface.jumpToPromptViewportCell(delta) catch |err| {
             log.warn("error jumping to prompt cell err={} delta={}", .{ err, delta });
             return false;
         } orelse return false;
-        x.* = cell.x;
-        y.* = cell.y;
+        out_x.* = cell.x;
+        out_y.* = cell.y;
         return true;
     }
 
-    /// Clear the active selection (cmux-specific).
+    /// Clear the active selection.
     export fn ghostty_surface_clear_selection(surface: *Surface) bool {
         return surface.core_surface.clearSelection() catch |err| {
             log.warn("error clearing selection err={}", .{err});

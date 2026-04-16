@@ -1156,7 +1156,7 @@ GHOSTTY_API void ghostty_surface_complete_clipboard_request(ghostty_surface_t,
 GHOSTTY_API bool ghostty_surface_has_selection(ghostty_surface_t);
 GHOSTTY_API bool ghostty_surface_select_cursor_cell(ghostty_surface_t);
 GHOSTTY_API bool ghostty_surface_select_viewport_cell(ghostty_surface_t, uint16_t, uint16_t);
-GHOSTTY_API bool ghostty_surface_select_viewport_line_range(ghostty_surface_t, uint16_t, uint16_t, uint16_t);
+GHOSTTY_API bool ghostty_surface_select_viewport_line_range(ghostty_surface_t, uint16_t, uint16_t);
 GHOSTTY_API bool ghostty_surface_extend_viewport_line_selection(ghostty_surface_t, uint16_t);
 GHOSTTY_API bool ghostty_surface_extend_viewport_selection(ghostty_surface_t, uint16_t, uint16_t);
 GHOSTTY_API bool ghostty_surface_convert_selection_to_viewport_line_mode(ghostty_surface_t);
